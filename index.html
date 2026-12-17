@@ -52,4 +52,144 @@
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
           📖 <span class="gradient-text">BantuBaca AI</span> <span class="text-sm align-middle bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold px-2.5 py-0.5 rounded-full shadow-sm">v2.5 PRO</span>
         </h1>
-        <p class="text-slate-300 text-sm sm:text-base mt-
+        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl">
+          Asisten pintar yang menyulap dokumen rumit menjadi ringkasan ramah awam, mendeteksi hoaks, mengartikan istilah sulit, hingga membacakan suara.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 bg-white/5 border border-white/10 p-2.5 rounded-2xl backdrop-blur-lg shadow-xl">
+        <div class="bg-indigo-600/30 p-2.5 rounded-xl border border-indigo-500/40">
+          <i class="fa-solid fa-bolt text-amber-400 text-xl"></i>
+        </div>
+        <div class="text-left text-xs">
+          <p class="font-bold text-slate-200">100% On-Device AI</p>
+          <p class="text-slate-400">Privasi aman • Tanpa Kuota API</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- Interactive Step Progress (Alur Input -> Proses -> Output) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="relative bg-gradient-to-b from-slate-800 to-slate-900 border border-slate-700/60 p-4 rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.3)] transition-all hover:border-indigo-500/50">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 font-bold text-lg">1</span>
+          <div>
+            <h3 class="font-bold text-slate-100 text-sm">Input Dokumen / Teks</h3>
+            <p class="text-slate-400 text-xs">Tempel naskah, berita, atau surat</p>
+          </div>
+        </div>
+      </div>
+      <div class="relative bg-gradient-to-b from-slate-800 to-slate-900 border border-slate-700/60 p-4 rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.3)] transition-all hover:border-violet-500/50">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/20 text-violet-400 border border-violet-500/40 font-bold text-lg">2</span>
+          <div>
+            <h3 class="font-bold text-slate-100 text-sm">Mesin NLP AI Multitasking</h3>
+            <p class="text-slate-400 text-xs">Skoring, analisis nada, & kamus istilah</p>
+          </div>
+        </div>
+      </div>
+      <div class="relative bg-gradient-to-b from-slate-800 to-slate-900 border border-slate-700/60 p-4 rounded-2xl shadow-[0_8px_20px_rgba(0,0,0,0.3)] transition-all hover:border-emerald-500/50">
+        <div class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold text-lg">3</span>
+          <div>
+            <h3 class="font-bold text-slate-100 text-sm">Output Multi-Dapat</h3>
+            <p class="text-slate-400 text-xs">Poin ringkas, audio TTS, & Q&A</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main AI Workstation -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left Panel: Input & Settings (7 cols) -->
+      <section class="lg:col-span-7 bg-slate-900/80 border border-indigo-500/20 rounded-3xl p-5 sm:p-6 shadow-[0_12px_40px_rgba(0,0,0,0.4)] backdrop-blur-md space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square text-indigo-400"></i>
+            <h2 class="font-bold text-slate-200 text-base sm:text-lg">Teks Sumber yang Ingin Dipahami</h2>
+          </div>
+          <!-- Presets -->
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="isiContoh('pemerintah')" class="text-xs bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 px-2.5 py-1 rounded-lg transition-all font-medium">
+              📄 Surat Resmi
+            </button>
+            <button onclick="isiContoh('kesehatan')" class="text-xs bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 px-2.5 py-1 rounded-lg transition-all font-medium">
+              🏥 Kesehatan
+            </button>
+            <button onclick="isiContoh('hoaks')" class="text-xs bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 px-2.5 py-1 rounded-lg transition-all font-medium">
+              ⚠️ Sensasional
+            </button>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <textarea id="inputText" rows="7" placeholder="Tempel teks panjang di sini (misal: surat edaran, artikel berita, atau laporan)..."
+            class="w-full bg-slate-950/80 text-slate-100 placeholder-slate-500 p-4 rounded-2xl border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 outline-none text-sm transition-all resize-y shadow-inner"></textarea>
+          <div class="absolute bottom-3 right-3 text-xs text-slate-500 font-medium">
+            <span id="charCount">0</span> karakter
+          </div>
+        </div>
+
+        <!-- Mode & Engine Trigger -->
+        <div class="bg-slate-950/40 p-4 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div class="flex gap-2">
+            <button id="btnPoin" onclick="setMode('poin')" class="flex-1 sm:flex-none flex items-center gap-2 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-indigo-500/40 bg-indigo-600 text-white transition-all shadow-lg shadow-indigo-600/20">
+              <i class="fa-solid fa-list-check"></i> Mode Poin Ringkas
+            </button>
+            <button id="btnSederhana" onclick="setMode('sederhana')" class="flex-1 sm:flex-none flex items-center gap-2 text-xs font-bold px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+              <i class="fa-solid fa-face-smile"></i> Bahasa Awam
+            </button>
+          </div>
+
+          <button onclick="prosesAI()"
+            class="bg-gradient-to-r from-indigo-500 via-purple-600 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 glow-active">
+            <span>Proses dengan AI</span> <i class="fa-solid fa-bolt"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Output & Intelligence Dashboard (5 cols) -->
+      <section class="lg:col-span-5 flex flex-col gap-5">
+        
+        <!-- Loading State -->
+        <div id="loading" class="hidden bg-slate-900/90 border border-indigo-500/30 p-8 rounded-3xl text-center space-y-4 shadow-2xl">
+          <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-indigo-500/20 border border-indigo-500/40 animate-spin">
+            <i class="fa-solid fa-spinner text-indigo-400 text-xl"></i>
+          </div>
+          <div>
+            <p class="font-bold text-slate-100">Sedang Menganalisis...</p>
+            <p class="text-xs text-slate-400 mt-1">Skoring kalimat, kalkulasi nada, deteksi istilah sulit...</p>
+          </div>
+        </div>
+
+        <!-- Empty State Placeholder -->
+        <div id="emptyState" class="bg-slate-900/40 border border-dashed border-slate-700/80 p-10 rounded-3xl text-center flex flex-col items-center justify-center gap-3">
+          <div class="h-14 w-14 rounded-2xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-slate-400 text-2xl shadow-inner">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-300">Hasil Menanti Input</h3>
+            <p class="text-xs text-slate-500 max-w-xs mx-auto mt-1">Pilih contoh teks atau ketik teks Anda lalu klik tombol "Proses dengan AI" di kiri.</p>
+          </div>
+        </div>
+
+        <!-- Actual Output Container -->
+        <div id="outputSection" class="hidden space-y-5">
+          
+          <!-- Quick Status Card (Hemat Waktu & Nada) -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-gradient-to-br from-emerald-950/60 to-slate-900 border border-emerald-500/30 p-3.5 rounded-2xl shadow-md flex items-center gap-3">
+              <div class="h-9 w-9 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-base">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Efisiensi Baca</p>
+                <p id="statBadge" class="text-xs font-extrabold text-emerald-300"></p>
+              </div>
+            </div>
+
+            <div id="toneCard" class="bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-indigo-500/30 p-3.5 rounded-2xl shadow-md flex items-center gap-3">
+              <div id="toneIconBox" class="h-9
